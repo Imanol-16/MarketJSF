@@ -47,7 +47,7 @@ public class EskaintzakKontsultatuBean implements Serializable {
 
 	public String bilatu() {
 		try {
-			this.aukeratutakoEskaintza = null; 
+			this.aukeratutakoEskaintza = null;
 			BLFacade facadeBL = FacadeBean.getBusinessLogic();
 			eskaintzak = facadeBL.getSales(bilaketaTestua);
 
@@ -84,5 +84,25 @@ public class EskaintzakKontsultatuBean implements Serializable {
 		default:
 			return String.valueOf(aukeratutakoEskaintza.getStatus());
 		}
+	}
+
+	public String getIrudiaBase64() {
+		if (aukeratutakoEskaintza == null || aukeratutakoEskaintza.getFile() == null) {
+			return "";
+		}
+		try {
+			java.io.File fitxategia = new java.io.File("src/main/resources/images", aukeratutakoEskaintza.getFile());
+			if (!fitxategia.exists()) {
+				fitxategia = new java.io.File("src/main/resources", aukeratutakoEskaintza.getFile());
+			}
+			if (fitxategia.exists()) {
+				byte[] bytes = java.nio.file.Files.readAllBytes(fitxategia.toPath());
+				String base64 = java.util.Base64.getEncoder().encodeToString(bytes);
+				return "data:image/png;base64," + base64;
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return "";
 	}
 }

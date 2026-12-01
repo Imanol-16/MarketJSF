@@ -43,6 +43,15 @@
 						<td><b>Saltzailea</b></td>
 						<td>#{eskaintzakKontsultatu.aukeratutakoEskaintza.seller}</td>
 					</tr>
+					<tr>
+						<td><b>Argazkia</b></td>
+						<td><h:panelGroup
+								rendered="#{not empty eskaintzakKontsultatu.irudiaBase64}">
+								<img src="#{eskaintzakKontsultatu.irudiaBase64}"
+									alt="Eskaintzaren argazkia" style="max-width: 250px;" />
+							</h:panelGroup> <h:outputText value="Ez dago argazkirik"
+								rendered="#{empty eskaintzakKontsultatu.irudiaBase64}" /></td>
+					</tr>
 				</table>
 			</h:panelGroup>
 
