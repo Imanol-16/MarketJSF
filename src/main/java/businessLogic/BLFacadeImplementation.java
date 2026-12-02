@@ -9,6 +9,7 @@ import java.util.List;
 import javax.imageio.ImageIO;
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -42,6 +43,22 @@ public class BLFacadeImplementation implements BLFacade {
 		List<Sale> sales = dbManager.getSales(desc);
 		dbManager.close();
 		return sales;
+	}
+
+	@Override
+	public Seller login(String email, String password) {
+		dbManager.open();
+		Seller seller = dbManager.login(email, password);
+		dbManager.close();
+		return seller;
+	}
+
+	@Override
+	public Seller register(String email, String name, String password) {
+		dbManager.open();
+		Seller seller = dbManager.register(email, name, password);
+		dbManager.close();
+		return seller;
 	}
 
 	@Override

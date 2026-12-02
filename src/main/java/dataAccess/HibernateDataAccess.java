@@ -51,9 +51,9 @@ public class HibernateDataAccess {
 
 			// Solo inicializa si la base de datos está vacía
 			if (db.find(Seller.class, "seller1@gmail.com") == null) {
-				Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez");
-				Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga");
-				Seller seller3 = new Seller("seller3@gmail.com", "Test Seller");
+				Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez", "1234");
+				Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga", "1234");
+				Seller seller3 = new Seller("seller3@gmail.com", "Test Seller", "1234");
 
 				Date today = UtilDate.trim(new Date());
 
@@ -121,6 +121,52 @@ public class HibernateDataAccess {
 			return sale;
 		} catch (SaleAlreadyExistException e) {
 			throw e;
+		} catch (Exception e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	public Seller login(String email, String password) {
+		System.out.println(">> HibernateDataAccess: login => email=" + email);
+		Seller res = null;
+		try {
+			db.getTransaction().begin();
+			TypedQuery<Seller> query = db.createQuery(
+					"SELECT s FROM Seller s WHERE s.email = :email AND s.password = :password", Seller.class);
+			query.setParameter("email", email);
+			query.setParameter("password", password);
+			res = query.getSingleResult();
+			db.getTransaction().commit();
+		} catch (jakarta.persistence.NoResultException e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			res = null;
+		} catch (Exception e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			e.printStackTrace();
+		}
+		return res;
+	}
+
+	public Seller register(String email, String name, String password) {
+		System.out.println(">> HibernateDataAccess: register => email=" + email);
+		try {
+			db.getTransaction().begin();
+			if (db.find(Seller.class, email) != null) {
+				db.getTransaction().rollback();
+				return null;
+			}
+			Seller newSeller = new Seller(email, name, password);
+			db.persist(newSeller);
+			db.getTransaction().commit();
+			return newSeller;
 		} catch (Exception e) {
 			if (db.getTransaction().isActive()) {
 				db.getTransaction().rollback();
