@@ -1,44 +1,39 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core">
-<f:view>
-	<h:head>
-		<title>Merkatua - Hasiera</title>
-	</h:head>
-	<h:body>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+
+	<ui:define name="title">Merkatua - Hasiera</ui:define>
+
+	<ui:define name="content">
 		<h:form>
-			<h3>Merkatua - Hasiera</h3>
+			<h2>Ongi etorri Merkatura</h2>
 
 			<h:panelGroup rendered="#{loginBean.logeatuta}">
-				<p>
+				<p style="margin-bottom: 18px;">
 					Kaixo, <b>#{loginBean.unekoSaltzailea.name}</b>
-					(#{loginBean.unekoSaltzailea.email})
+					(#{loginBean.unekoSaltzailea.email}). Zer egin nahi duzu gaur?
 				</p>
 			</h:panelGroup>
 
 			<h:panelGroup rendered="#{not loginBean.logeatuta}">
-				<p>
-					<h:commandButton value="Saioa hasi" action="login" />
-					&#160;
-					<h:commandButton value="Erregistratu" action="erregistratu" />
-				</p>
+				<p style="margin-bottom: 18px;">Eskaintzak kontsultatu ditzakezu
+					edo saioa hasi zure produktuak argitaratzeko.</p>
 			</h:panelGroup>
 
-			<p>
-				<h:commandButton value="Eskaintzak kontsultatu" action="kontsultatu" />
-			</p>
+			<div style="display: flex; gap: 12px; flex-wrap: wrap;">
+				<h:commandButton value="Eskaintzak kontsultatu" action="kontsultatu"
+					styleClass="btn" />
+				<h:commandButton value="Eskaintza sortu" action="sortu"
+					rendered="#{loginBean.logeatuta}" styleClass="btn" />
+				<h:commandButton value="Saioa hasi" action="login"
+					rendered="#{not loginBean.logeatuta}"
+					styleClass="btn btn-secondary" />
+				<h:commandButton value="Erregistratu" action="erregistratu"
+					rendered="#{not loginBean.logeatuta}"
+					styleClass="btn btn-secondary" />
+			</div>
 
-			<h:panelGroup rendered="#{loginBean.logeatuta}">
-				<p>
-					<h:commandButton value="Eskaintza sortu" action="sortu" />
-				</p>
-				<p>
-					<h:commandButton value="Saioa itxi" action="#{loginBean.saioaItxi}" />
-				</p>
-			</h:panelGroup>
-
-			<h:messages style="color:red" />
+			<h:messages styleClass="messages" />
 		</h:form>
-	</h:body>
-</f:view>
-</html>
+	</ui:define>
+</ui:composition>

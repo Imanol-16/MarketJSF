@@ -1,0 +1,134 @@
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f2f2f2;
+	color: #222222;
+	margin: 0;
+	padding: 0;
+}
+
+/* Barra superior */
+.navbar {
+	background-color: #e6e6e6;
+	border-bottom: 1px solid #bbbbbb;
+	padding: 10px 20px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.navbar-brand {
+	font-size: 18px;
+	font-weight: bold;
+	color: #0056b3;
+	text-decoration: none;
+}
+
+.navbar-links {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.nav-btn {
+	background-color: #ffffff;
+	color: #222222;
+	border: 1px solid #aaaaaa;
+	padding: 5px 10px;
+	cursor: pointer;
+}
+
+.nav-btn-primary {
+	background-color: #0066cc;
+	color: #ffffff;
+	border: 1px solid #0052a3;
+}
+
+.nav-user {
+	font-size: 14px;
+	margin: 0 6px;
+}
+
+/* Contenido principal */
+.container {
+	max-width: 800px;
+	margin: 20px auto;
+	padding: 0 10px;
+}
+
+.card {
+	background-color: #ffffff;
+	border: 1px solid #cccccc;
+	padding: 20px;
+}
+
+.card h2, .card h3 {
+	margin-top: 0;
+	border-bottom: 1px solid #dddddd;
+	padding-bottom: 6px;
+}
+
+/* Formularios */
+.form-table td {
+	padding: 6px;
+}
+
+.form-table td:first-child {
+	font-weight: bold;
+	width: 150px;
+}
+
+input[type="text"], input[type="password"], select, textarea {
+	padding: 5px;
+	border: 1px solid #bbbbbb;
+	width: 250px;
+}
+
+/* Botones */
+.btn {
+	background-color: #0066cc;
+	color: #ffffff;
+	border: 1px solid #0052a3;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+.btn-secondary {
+	background-color: #6c757d;
+	border-color: #5a6268;
+	color: #ffffff;
+}
+
+.btn-danger {
+	background-color: #cc0000;
+	border-color: #a30000;
+	color: #ffffff;
+}
+
+/* Tablas */
+.data-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 12px;
+}
+
+.data-table th, .data-table td {
+	border: 1px solid #cccccc;
+	padding: 8px;
+	text-align: left;
+}
+
+.data-table th {
+	background-color: #eeeeee;
+}
+
+.messages {
+	color: #cc0000;
+	margin-top: 10px;
+}
+
+.footer {
+	text-align: center;
+	font-size: 12px;
+	color: #666666;
+	margin: 20px 0;
+}

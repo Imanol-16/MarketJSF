@@ -1,15 +1,14 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core">
-<f:view>
-	<h:head>
-		<title>Erregistratu</title>
-	</h:head>
-	<h:body>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+
+	<ui:define name="title">Merkatua - Erregistratu</ui:define>
+
+	<ui:define name="content">
 		<h:form>
 			<h3>Erabiltzaile berria erregistratu</h3>
 
-			<table>
+			<table class="form-table">
 				<tr>
 					<td>Izena:</td>
 					<td><h:inputText id="name" value="#{erregistratuBean.name}" /></td>
@@ -25,15 +24,14 @@
 				</tr>
 			</table>
 
-			<p>
+			<div style="display: flex; gap: 10px;">
 				<h:commandButton value="Erregistratu"
-					action="#{erregistratuBean.erregistratu}" />
-				&#160;
-				<h:commandButton value="Itxi" action="atzera" immediate="true" />
-			</p>
+					action="#{erregistratuBean.erregistratu}" styleClass="btn" />
+				<h:commandButton value="Itxi" action="atzera" immediate="true"
+					styleClass="btn btn-secondary" />
+			</div>
 
-			<h:messages style="color:red" />
+			<h:messages styleClass="messages" />
 		</h:form>
-	</h:body>
-</f:view>
-</html>
+	</ui:define>
+</ui:composition>

@@ -1,64 +1,67 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core">
-<f:view>
-	<h:head>
-		<title>Eskaintzaren xehetasunak</title>
-	</h:head>
-	<h:body>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
+
+	<ui:define name="title">Merkatua - Eskaintzaren xehetasunak</ui:define>
+
+	<ui:define name="content">
 		<h:form>
 			<h3>Eskaintzaren xehetasunak</h3>
 
 			<h:panelGroup
 				rendered="#{not empty eskaintzakKontsultatu.aukeratutakoEskaintza}">
-				<table border="1" cellpadding="6" style="border-collapse: collapse;">
+				<table class="form-table">
 					<tr>
-						<td><b>Kodea</b></td>
+						<td>Kodea</td>
 						<td>#{eskaintzakKontsultatu.aukeratutakoEskaintza.saleNumber}</td>
 					</tr>
 					<tr>
-						<td><b>Tituloa</b></td>
-						<td>#{eskaintzakKontsultatu.aukeratutakoEskaintza.title}</td>
+						<td>Tituloa</td>
+						<td><b>#{eskaintzakKontsultatu.aukeratutakoEskaintza.title}</b></td>
 					</tr>
 					<tr>
-						<td><b>Deskripzioa</b></td>
+						<td>Deskripzioa</td>
 						<td>#{eskaintzakKontsultatu.aukeratutakoEskaintza.description}</td>
 					</tr>
 					<tr>
-						<td><b>Prezioa</b></td>
-						<td>#{eskaintzakKontsultatu.aukeratutakoEskaintza.price} €</td>
+						<td>Prezioa</td>
+						<td><b>#{eskaintzakKontsultatu.aukeratutakoEskaintza.price}
+								€</b></td>
 					</tr>
 					<tr>
-						<td><b>Egoera</b></td>
+						<td>Egoera</td>
 						<td>#{eskaintzakKontsultatu.egoeraTestua}</td>
 					</tr>
 					<tr>
-						<td><b>Argitarapen eguna</b></td>
+						<td>Argitarapen eguna</td>
 						<td><h:outputText
 								value="#{eskaintzakKontsultatu.aukeratutakoEskaintza.publicationDate}">
 								<f:convertDateTime pattern="yyyy/MM/dd" />
 							</h:outputText></td>
 					</tr>
 					<tr>
-						<td><b>Saltzailea</b></td>
-						<td>#{eskaintzakKontsultatu.aukeratutakoEskaintza.seller.email}</td>
+						<td>Saltzailea</td>
+						<td>
+							#{eskaintzakKontsultatu.aukeratutakoEskaintza.seller.name}
+							(#{eskaintzakKontsultatu.aukeratutakoEskaintza.seller.email})</td>
 					</tr>
 					<tr>
-						<td><b>Argazkia</b></td>
+						<td style="vertical-align: top;">Argazkia</td>
 						<td><h:panelGroup
 								rendered="#{not empty eskaintzakKontsultatu.irudiaBase64}">
 								<img src="#{eskaintzakKontsultatu.irudiaBase64}"
-									alt="Eskaintzaren argazkia" style="max-width: 250px;" />
+									alt="Eskaintzaren argazkia"
+									style="max-width: 280px; border-radius: 8px; border: 1px solid #cbd5e1;" />
 							</h:panelGroup> <h:outputText value="Ez dago argazkirik"
 								rendered="#{empty eskaintzakKontsultatu.irudiaBase64}" /></td>
 					</tr>
 				</table>
 			</h:panelGroup>
 
-			<p>
-				<h:commandButton value="Itxi" action="atzera" immediate="true" />
-			</p>
+			<div style="margin-top: 20px;">
+				<h:commandButton value="Itxi" action="atzera" immediate="true"
+					styleClass="btn btn-secondary" />
+			</div>
 		</h:form>
-	</h:body>
-</f:view>
-</html>
+	</ui:define>
+</ui:composition>

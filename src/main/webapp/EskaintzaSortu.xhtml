@@ -1,69 +1,95 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui">
-<f:view>
-	<h:head>
-		<title>Sortu Eskaintza</title>
-	</h:head>
-	<h:body>
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="jakarta.faces.facelets">
+
+	<ui:define name="title">Merkatua - Sortu Eskaintza</ui:define>
+
+	<ui:define name="content">
 		<h:form enctype="multipart/form-data">
 			<h3>Sortu Eskaintza</h3>
 
-			<table>
-				<tr>
-					<td style="vertical-align: top; padding-right: 30px;">
-						<table>
-							<tr>
-								<td>Tituloa</td>
-								<td><h:inputText id="tituloa"
-										value="#{eskaintzaSortu.tituloa}" style="width: 250px;" /></td>
-							</tr>
-							<tr>
-								<td style="vertical-align: top;">Deskripzioa</td>
-								<td><h:inputTextarea id="deskripzioa"
-										value="#{eskaintzaSortu.deskripzioa}" rows="5" cols="32" /></td>
-							</tr>
-							<tr>
-								<td>Prezioa</td>
-								<td><h:inputText id="prezioa"
-										value="#{eskaintzaSortu.prezioa}" style="width: 70px;" />
-									&#160; <h:inputFile id="argazkia"
-										value="#{eskaintzaSortu.argazkia}" /> <h:message
-										for="prezioa" style="color:red" /></td>
-							</tr>
-							<tr>
-								<td>Egoera</td>
-								<td><h:selectOneMenu id="egoera"
-										value="#{eskaintzaSortu.egoera}">
-										<f:selectItem itemValue="0" itemLabel="Berria" />
-										<f:selectItem itemValue="1" itemLabel="Oso ona" />
-										<f:selectItem itemValue="2" itemLabel="Ona" />
-										<f:selectItem itemValue="3" itemLabel="Nahikoa" />
-										<f:selectItem itemValue="4" itemLabel="Hondatuta" />
-									</h:selectOneMenu></td>
-							</tr>
-						</table>
-					</td>
+			<div
+				style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start;">
+				<div style="flex: 1; min-width: 300px;">
+					<table class="form-table">
+						<tr>
+							<td>Tituloa</td>
+							<td><h:inputText id="tituloa"
+									value="#{eskaintzaSortu.tituloa}" /></td>
+						</tr>
+						<tr>
+							<td style="vertical-align: top;">Deskripzioa</td>
+							<td><h:inputTextarea id="deskripzioa"
+									value="#{eskaintzaSortu.deskripzioa}" rows="4" /></td>
+						</tr>
+						<tr>
+							<td>Prezioa (€)</td>
+							<td><h:inputText id="prezioa"
+									value="#{eskaintzaSortu.prezioa}" style="max-width: 140px;" />
+								<h:message for="prezioa" style="color: #dc2626; display: block;" />
+							</td>
+						</tr>
+						<tr>
+							<td>Egoera</td>
+							<td><h:selectOneMenu id="egoera"
+									value="#{eskaintzaSortu.egoera}">
+									<f:selectItem itemValue="0" itemLabel="Berria" />
+									<f:selectItem itemValue="1" itemLabel="Oso ona" />
+									<f:selectItem itemValue="2" itemLabel="Ona" />
+									<f:selectItem itemValue="3" itemLabel="Nahikoa" />
+									<f:selectItem itemValue="4" itemLabel="Hondatuta" />
+								</h:selectOneMenu></td>
+						</tr>
+						<tr>
+							<td style="vertical-align: top;">Argazkia</td>
+							<td><h:inputFile id="argazkia"
+									value="#{eskaintzaSortu.argazkia}"
+									onchange="aurreikusiIrudia(this);" />
+								<div style="margin-top: 10px;">
+									<img id="irudiAurreikuspena" src="" alt="Aurreikuspena"
+										style="display: none; max-width: 180px; border-radius: 6px; border: 1px solid #cbd5e1;" />
+								</div></td>
+						</tr>
+					</table>
+				</div>
 
-					<td style="vertical-align: top;">
-						<div>
-							<b>Argitarapen eguna</b>
-						</div> <p:datePicker id="data"
-							value="#{eskaintzaSortu.argitarapenEguna}" inline="true" /> <h:message
-							for="data" style="color:red" />
-					</td>
-				</tr>
-			</table>
+				<div>
+					<p style="font-weight: 600; color: #475569; margin-bottom: 8px;">Argitarapen
+						eguna</p>
+					<p:datePicker id="data" value="#{eskaintzaSortu.argitarapenEguna}"
+						inline="true" />
+					<h:message for="data" style="color: #dc2626; display: block;" />
+				</div>
+			</div>
 
-			<p>
+			<div style="display: flex; gap: 10px; margin-top: 20px;">
 				<h:commandButton value="Sortu Eskaintza"
-					action="#{eskaintzaSortu.sortu}" />
-				&#160;
-				<h:commandButton value="Itxi" action="atzera" immediate="true" />
-			</p>
+					action="#{eskaintzaSortu.sortu}" styleClass="btn" />
+				<h:commandButton value="Itxi" action="atzera" immediate="true"
+					styleClass="btn btn-secondary" />
+			</div>
 
-			<h:messages style="color:red" />
+			<h:messages styleClass="messages" />
 		</h:form>
-	</h:body>
-</f:view>
-</html>
+
+		<script type="text/javascript">
+        //<![CDATA[
+            function aurreikusiIrudia(input) {
+                var preview = document.getElementById('irudiAurreikuspena');
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                } else {
+                    preview.src = '';
+                    preview.style.display = 'none';
+                }
+            }
+        //]]>
+        </script>
+	</ui:define>
+</ui:composition>
