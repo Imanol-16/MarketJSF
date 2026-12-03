@@ -14,6 +14,42 @@
 			<from-outcome>kontsultatu</from-outcome>
 			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
 		</navigation-case>
+		<navigation-case>
+			<from-outcome>login</from-outcome>
+			<to-view-id>/Login.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>erregistratu</from-outcome>
+			<to-view-id>/Erregistratu.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/Login.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ok</from-outcome>
+			<to-view-id>/Hasiera.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>erregistratu</from-outcome>
+			<to-view-id>/Erregistratu.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/Hasiera.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/Erregistratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ok</from-outcome>
+			<to-view-id>/Hasiera.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/Hasiera.xhtml</to-view-id>
+		</navigation-case>
 	</navigation-rule>
 
 	<navigation-rule>
@@ -30,10 +66,6 @@
 			<from-outcome>atzera</from-outcome>
 			<to-view-id>/Hasiera.xhtml</to-view-id>
 		</navigation-case>
-	</navigation-rule>
-
-	<navigation-rule>
-		<from-view-id>/EskaintzakKontsultatu.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>ikusi</from-outcome>
 			<to-view-id>/EskaintzaIkusi.xhtml</to-view-id>

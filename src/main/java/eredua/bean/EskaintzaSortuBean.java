@@ -9,6 +9,7 @@ import java.util.Date;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 import businessLogic.BLFacade;
@@ -25,6 +26,9 @@ public class EskaintzaSortuBean implements Serializable {
 	private float prezioa;
 	private Date argitarapenEguna;
 	private Part argazkia;
+
+	@Inject
+	private LoginBean loginBean;
 
 	public EskaintzaSortuBean() {
 	}
@@ -78,6 +82,12 @@ public class EskaintzaSortuBean implements Serializable {
 	}
 
 	public String sortu() {
+		if (loginBean == null || !loginBean.isLogeatuta()) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage("Errorea: saioa hasi behar duzu eskaintza bat sortzeko."));
+			return null;
+		}
+
 		try {
 			File irudiaFile = null;
 			if (argazkia != null && argazkia.getSize() > 0) {
@@ -89,8 +99,9 @@ public class EskaintzaSortuBean implements Serializable {
 			}
 
 			BLFacade facadeBL = FacadeBean.getBusinessLogic();
-			Sale sale = facadeBL.createSale(tituloa, deskripzioa, egoera, prezioa, argitarapenEguna,
-					"seller3@gmail.com", irudiaFile);
+			String saltzaileEmail = loginBean.getUnekoSaltzailea().getEmail();
+			Sale sale = facadeBL.createSale(tituloa, deskripzioa, egoera, prezioa, argitarapenEguna, saltzaileEmail,
+					irudiaFile);
 
 			if (sale != null) {
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Eskaintza sortuta"));

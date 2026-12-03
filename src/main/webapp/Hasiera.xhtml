@@ -7,13 +7,36 @@
 	</h:head>
 	<h:body>
 		<h:form>
-			<h3>Aukeratu</h3>
-			<p>
-				<h:commandButton value="Eskaintza sortu" action="sortu" />
-			</p>
+			<h3>Merkatua - Hasiera</h3>
+
+			<h:panelGroup rendered="#{loginBean.logeatuta}">
+				<p>
+					Kaixo, <b>#{loginBean.unekoSaltzailea.name}</b>
+					(#{loginBean.unekoSaltzailea.email})
+				</p>
+			</h:panelGroup>
+
+			<h:panelGroup rendered="#{not loginBean.logeatuta}">
+				<p>
+					<h:commandButton value="Saioa hasi" action="login" />
+					&#160;
+					<h:commandButton value="Erregistratu" action="erregistratu" />
+				</p>
+			</h:panelGroup>
+
 			<p>
 				<h:commandButton value="Eskaintzak kontsultatu" action="kontsultatu" />
 			</p>
+
+			<h:panelGroup rendered="#{loginBean.logeatuta}">
+				<p>
+					<h:commandButton value="Eskaintza sortu" action="sortu" />
+				</p>
+				<p>
+					<h:commandButton value="Saioa itxi" action="#{loginBean.saioaItxi}" />
+				</p>
+			</h:panelGroup>
+
 			<h:messages style="color:red" />
 		</h:form>
 	</h:body>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+<f:view>
+	<h:head>
+		<title>Erregistratu</title>
+	</h:head>
+	<h:body>
+		<h:form>
+			<h3>Erabiltzaile berria erregistratu</h3>
+
+			<table>
+				<tr>
+					<td>Izena:</td>
+					<td><h:inputText id="name" value="#{erregistratuBean.name}" /></td>
+				</tr>
+				<tr>
+					<td>Emaila:</td>
+					<td><h:inputText id="email" value="#{erregistratuBean.email}" /></td>
+				</tr>
+				<tr>
+					<td>Pasahitza:</td>
+					<td><h:inputSecret id="password"
+							value="#{erregistratuBean.password}" /></td>
+				</tr>
+			</table>
+
+			<p>
+				<h:commandButton value="Erregistratu"
+					action="#{erregistratuBean.erregistratu}" />
+				&#160;
+				<h:commandButton value="Itxi" action="atzera" immediate="true" />
+			</p>
+
+			<h:messages style="color:red" />
+		</h:form>
+	</h:body>
+</f:view>
+</html>
