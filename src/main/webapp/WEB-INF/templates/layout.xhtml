@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
+<h:head>
+	<meta charset="UTF-8" />
+	<title><ui:insert name="title">Merkatua</ui:insert></title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h:form id="navbarForm">
+		<div class="navbar">
+			<h:commandLink value="Merkatua" action="hasiera"
+				styleClass="navbar-brand" immediate="true" />
+
+			<div class="navbar-links">
+				<h:commandButton value="Eskaintzak kontsultatu" action="kontsultatu"
+					styleClass="nav-btn" immediate="true" />
+
+				<h:panelGroup rendered="#{loginBean.logeatuta}">
+					<h:commandButton value="+ Eskaintza sortu" action="sortu"
+						styleClass="nav-btn nav-btn-primary" immediate="true" />
+					<span class="nav-user">#{loginBean.unekoSaltzailea.name}</span>
+					<h:commandButton value="Saioa itxi" action="#{loginBean.saioaItxi}"
+						styleClass="nav-btn" immediate="true"
+						onclick="return confirm('Ziur zaude saioa itxi nahi duzula?');" />
+				</h:panelGroup>
+
+				<h:panelGroup rendered="#{not loginBean.logeatuta}">
+					<h:commandButton value="Saioa hasi" action="login"
+						styleClass="nav-btn" immediate="true" />
+					<h:commandButton value="Erregistratu" action="erregistratu"
+						styleClass="nav-btn nav-btn-primary" immediate="true" />
+				</h:panelGroup>
+			</div>
+		</div>
+	</h:form>
+
+	<div class="container">
+		<div class="card">
+			<ui:insert name="content" />
+		</div>
+	</div>
+
+	<div class="footer">Software Ingeniaritza II - Merkatua JSF &amp;
+		Hibernate</div>
+</h:body>
+</html>

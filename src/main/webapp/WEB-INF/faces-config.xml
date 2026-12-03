@@ -5,7 +5,11 @@
 	version="3.0">
 
 	<navigation-rule>
-		<from-view-id>/Hasiera.xhtml</from-view-id>
+		<from-view-id>*</from-view-id>
+		<navigation-case>
+			<from-outcome>hasiera</from-outcome>
+			<to-view-id>/Hasiera.xhtml</to-view-id>
+		</navigation-case>
 		<navigation-case>
 			<from-outcome>sortu</from-outcome>
 			<to-view-id>/EskaintzaSortu.xhtml</to-view-id>
