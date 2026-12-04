@@ -56,12 +56,69 @@
 								rendered="#{empty eskaintzakKontsultatu.irudiaBase64}" /></td>
 					</tr>
 				</table>
+
+				<!-- Iruzkinen eta galderen gunea -->
+				<div style="margin-top: 28px;">
+					<h3>Iruzkinak eta galderak</h3>
+
+					<h:dataTable value="#{eskaintzakKontsultatu.iruzkinak}" var="c"
+						styleClass="data-table"
+						rendered="#{not empty eskaintzakKontsultatu.iruzkinak}">
+						<h:column>
+							<f:facet name="header">Erabiltzailea</f:facet>
+							<b>#{c.author.name}</b>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Iruzkina</f:facet>
+							#{c.text}
+						</h:column>
+						<h:column>
+							<f:facet name="header">Data</f:facet>
+							<h:outputText value="#{c.createdAt}">
+								<f:convertDateTime pattern="yyyy/MM/dd HH:mm" />
+							</h:outputText>
+						</h:column>
+						<h:column>
+							<f:facet name="header">Ekintza</f:facet>
+							<h:commandButton value="Ezabatu"
+								action="#{eskaintzakKontsultatu.ezabatuIruzkina(c)}"
+								styleClass="btn btn-danger"
+								rendered="#{loginBean.logeatuta and loginBean.unekoSaltzailea.email eq c.author.email}"
+								onclick="return confirm('Ziur zaude iruzkina ezabatu nahi duzula?');" />
+						</h:column>
+					</h:dataTable>
+
+					<p style="margin-top: 10px; color: #555555;"
+						rendered="#{empty eskaintzakKontsultatu.iruzkinak}">Oraindik
+						ez dago iruzkinik eskaintza honetan.</p>
+
+					<!-- Komentarioak publikatzeko formularioa (soilik logeatuentzako) -->
+					<h:panelGroup rendered="#{loginBean.logeatuta}">
+						<div style="margin-top: 16px;">
+							<p style="font-weight: bold; margin-bottom: 6px;">Iruzkin
+								berria gehitu:</p>
+							<h:inputTextarea value="#{eskaintzakKontsultatu.iruzkinBerria}"
+								rows="3" style="width: 100%; max-width: 500px;" />
+							<div style="margin-top: 8px;">
+								<h:commandButton value="Iruzkina bidali"
+									action="#{eskaintzakKontsultatu.gehituIruzkina}"
+									styleClass="btn" />
+							</div>
+						</div>
+					</h:panelGroup>
+
+					<p style="margin-top: 14px; color: #555555;"
+						rendered="#{not loginBean.logeatuta}">Saioa hasi behar duzu
+						iruzkin bat idazteko.</p>
+				</div>
 			</h:panelGroup>
 
 			<div style="margin-top: 20px;">
 				<h:commandButton value="Itxi" action="atzera" immediate="true"
 					styleClass="btn btn-secondary" />
 			</div>
+
+			<h:messages styleClass="messages" />
 		</h:form>
 	</ui:define>
 </ui:composition>

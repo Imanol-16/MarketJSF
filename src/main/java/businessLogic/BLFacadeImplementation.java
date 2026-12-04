@@ -8,6 +8,7 @@ import java.util.Date;
 import java.util.List;
 import javax.imageio.ImageIO;
 import dataAccess.HibernateDataAccess;
+import domain.Comment;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
@@ -78,6 +79,30 @@ public class BLFacadeImplementation implements BLFacade {
 		dbManager.open();
 		dbManager.initializeDB();
 		dbManager.close();
+	}
+
+	@Override
+	public Comment addComment(Integer saleNumber, String authorEmail, String text) {
+		dbManager.open();
+		Comment comment = dbManager.addComment(saleNumber, authorEmail, text);
+		dbManager.close();
+		return comment;
+	}
+
+	@Override
+	public List<Comment> getCommentsBySale(Integer saleNumber) {
+		dbManager.open();
+		List<Comment> comments = dbManager.getCommentsBySale(saleNumber);
+		dbManager.close();
+		return comments;
+	}
+
+	@Override
+	public boolean deleteComment(Integer commentId, String requesterEmail) {
+		dbManager.open();
+		boolean deleted = dbManager.deleteComment(commentId, requesterEmail);
+		dbManager.close();
+		return deleted;
 	}
 
 	@Override

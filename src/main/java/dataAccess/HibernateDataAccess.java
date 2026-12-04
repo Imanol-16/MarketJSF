@@ -14,6 +14,7 @@ import jakarta.persistence.TypedQuery;
 import configuration.UtilDate;
 import domain.Sale;
 import domain.Seller;
+import domain.Comment;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -49,7 +50,7 @@ public class HibernateDataAccess {
 		try {
 			db.getTransaction().begin();
 
-			// Solo inicializa si la base de datos está vacía
+			//Soilik hasieratuko da datu basea hutsa baldin badago
 			if (db.find(Seller.class, "seller1@gmail.com") == null) {
 				Seller seller1 = new Seller("seller1@gmail.com", "Aitor Fernandez", "1234");
 				Seller seller2 = new Seller("seller22@gmail.com", "Ane Gaztañaga", "1234");
@@ -135,8 +136,7 @@ public class HibernateDataAccess {
 		Seller res = null;
 		try {
 			db.getTransaction().begin();
-			TypedQuery<Seller> query = db.createQuery(
-					"SELECT s FROM Seller s WHERE s.email = :email AND s.password = :password", Seller.class);
+			TypedQuery<Seller> query = db.createQuery("SELECT s FROM Seller s WHERE s.email = :email AND s.password = :password", Seller.class);
 			query.setParameter("email", email);
 			query.setParameter("password", password);
 			res = query.getSingleResult();
@@ -216,6 +216,68 @@ public class HibernateDataAccess {
 			e.printStackTrace();
 		}
 		return res;
+	}
+
+	public Comment addComment(Integer saleNumber, String authorEmail, String text) {
+		System.out.println(">> HibernateDataAccess: addComment => sale=" + saleNumber + ", author=" + authorEmail);
+		try {
+			db.getTransaction().begin();
+			Sale sale = db.find(Sale.class, saleNumber);
+			Seller author = db.find(Seller.class, authorEmail);
+			if (sale == null || author == null) {
+				db.getTransaction().rollback();
+				return null;
+			}
+			Comment comment = new Comment(text, new Date(), author, sale);
+			db.persist(comment);
+			db.getTransaction().commit();
+			return comment;
+		} catch (Exception e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			e.printStackTrace();
+			return null;
+		}
+	}
+
+	public List<Comment> getCommentsBySale(Integer saleNumber) {
+		System.out.println(">> HibernateDataAccess: getCommentsBySale => sale=" + saleNumber);
+		List<Comment> res = new ArrayList<>();
+		try {
+			db.getTransaction().begin();
+			TypedQuery<Comment> query = db.createQuery("SELECT c FROM Comment c WHERE c.sale.saleNumber = :saleNumber ORDER BY c.createdAt ASC", Comment.class);
+			query.setParameter("saleNumber", saleNumber);
+			res = query.getResultList();
+			db.getTransaction().commit();
+		} catch (Exception e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			e.printStackTrace();
+		}
+		return res;
+	}
+
+	public boolean deleteComment(Integer commentId, String requesterEmail) {
+		System.out.println(">> HibernateDataAccess: deleteComment => id=" + commentId);
+		try {
+			db.getTransaction().begin();
+			Comment comment = db.find(Comment.class, commentId);
+			if (comment == null || comment.getAuthor() == null || !comment.getAuthor().getEmail().equals(requesterEmail)) {
+				db.getTransaction().rollback();
+				return false;
+			}
+			db.remove(comment);
+			db.getTransaction().commit();
+			return true;
+		} catch (Exception e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 	public BufferedImage getFile(String fileName) {

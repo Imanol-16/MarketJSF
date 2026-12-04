@@ -11,6 +11,7 @@
 		<!-- JPA entitateak -->
 		<class>domain.Sale</class>
 		<class>domain.Seller</class>
+		<class>domain.Comment</class>
 
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver"

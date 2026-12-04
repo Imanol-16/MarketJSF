@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+import domain.Comment;
 import domain.Sale;
 import domain.Seller;
 import exceptions.FileNotUploadedException;
@@ -61,6 +62,12 @@ public interface BLFacade {
 	 * declared in the tag dataBaseOpenMode of resources/config.xml file
 	 */
 	public void initializeBD();
+
+	public Comment addComment(Integer saleNumber, String authorEmail, String text);
+
+	public List<Comment> getCommentsBySale(Integer saleNumber);
+
+	public boolean deleteComment(Integer commentId, String requesterEmail);
 
 	public Image downloadImage(String imageName);
 

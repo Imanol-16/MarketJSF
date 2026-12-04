@@ -1,12 +1,15 @@
 package eredua.bean;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import businessLogic.BLFacade;
+import domain.Comment;
 import domain.Sale;
 
 @Named("eskaintzakKontsultatu")
@@ -17,6 +20,12 @@ public class EskaintzakKontsultatuBean implements Serializable {
 	private String bilaketaTestua;
 	private List<Sale> eskaintzak;
 	private Sale aukeratutakoEskaintza;
+
+	private String iruzkinBerria;
+	private List<Comment> iruzkinak;
+
+	@Inject
+	private LoginBean loginBean;
 
 	public EskaintzakKontsultatuBean() {
 	}
@@ -45,6 +54,22 @@ public class EskaintzakKontsultatuBean implements Serializable {
 		this.aukeratutakoEskaintza = aukeratutakoEskaintza;
 	}
 
+	public String getIruzkinBerria() {
+		return iruzkinBerria;
+	}
+
+	public void setIruzkinBerria(String iruzkinBerria) {
+		this.iruzkinBerria = iruzkinBerria;
+	}
+
+	public List<Comment> getIruzkinak() {
+		return iruzkinak;
+	}
+
+	public void setIruzkinak(List<Comment> iruzkinak) {
+		this.iruzkinak = iruzkinak;
+	}
+
 	public String bilatu() {
 		try {
 			this.aukeratutakoEskaintza = null;
@@ -64,6 +89,54 @@ public class EskaintzakKontsultatuBean implements Serializable {
 	public String ikusi(Sale eskaintza) {
 		this.aukeratutakoEskaintza = eskaintza;
 		return "ikusi";
+	}
+
+	private void kargatuIruzkinak() {
+		if (aukeratutakoEskaintza != null) {
+			this.iruzkinak = FacadeBean.getBusinessLogic().getCommentsBySale(aukeratutakoEskaintza.getSaleNumber());
+		} else {
+			this.iruzkinak = new ArrayList<>();
+		}
+	}
+
+	public String gehituIruzkina() {
+		if (loginBean == null || !loginBean.isLogeatuta()) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage("Saioa hasi behar duzu iruzkin bat idazteko."));
+			return null;
+		}
+		if (iruzkinBerria == null || iruzkinBerria.isBlank()) {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Errorea: idatzi iruzkinaren testua."));
+			return null;
+		}
+
+		BLFacade facadeBL = FacadeBean.getBusinessLogic();
+		Comment sortua = facadeBL.addComment(aukeratutakoEskaintza.getSaleNumber(),
+				loginBean.getUnekoSaltzailea().getEmail(), iruzkinBerria.trim());
+
+		if (sortua != null) {
+			this.iruzkinBerria = "";
+			kargatuIruzkinak();
+		} else {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Ezin izan da iruzkina gorde."));
+		}
+		return null;
+	}
+
+	public String ezabatuIruzkina(Comment iruzkina) {
+		if (loginBean == null || !loginBean.isLogeatuta() || iruzkina == null) {
+			return null;
+		}
+
+		BLFacade facadeBL = FacadeBean.getBusinessLogic();
+		boolean ezabatuta = facadeBL.deleteComment(iruzkina.getId(), loginBean.getUnekoSaltzailea().getEmail());
+
+		if (ezabatuta) {
+			kargatuIruzkinak();
+		} else {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Ezin izan da iruzkina ezabatu."));
+		}
+		return null;
 	}
 
 	public String getEgoeraTestua() {
