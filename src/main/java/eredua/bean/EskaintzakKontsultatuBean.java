@@ -63,6 +63,9 @@ public class EskaintzakKontsultatuBean implements Serializable {
 	}
 
 	public List<Comment> getIruzkinak() {
+		if (iruzkinak == null && aukeratutakoEskaintza != null) {
+			kargatuIruzkinak();
+		}
 		return iruzkinak;
 	}
 
@@ -88,6 +91,8 @@ public class EskaintzakKontsultatuBean implements Serializable {
 
 	public String ikusi(Sale eskaintza) {
 		this.aukeratutakoEskaintza = eskaintza;
+		this.iruzkinBerria = "";
+		kargatuIruzkinak();
 		return "ikusi";
 	}
 

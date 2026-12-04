@@ -67,6 +67,7 @@
 						<h:column>
 							<f:facet name="header">Erabiltzailea</f:facet>
 							<b>#{c.author.name}</b>
+							<b>(#{c.author.email})</b>
 						</h:column>
 						<h:column>
 							<f:facet name="header">Iruzkina</f:facet>
@@ -78,7 +79,7 @@
 								<f:convertDateTime pattern="yyyy/MM/dd HH:mm" />
 							</h:outputText>
 						</h:column>
-						<h:column>
+						<h:column rendered="#{loginBean.logeatuta}">
 							<f:facet name="header">Ekintza</f:facet>
 							<h:commandButton value="Ezabatu"
 								action="#{eskaintzakKontsultatu.ezabatuIruzkina(c)}"
@@ -88,9 +89,10 @@
 						</h:column>
 					</h:dataTable>
 
-					<p style="margin-top: 10px; color: #555555;"
-						rendered="#{empty eskaintzakKontsultatu.iruzkinak}">Oraindik
-						ez dago iruzkinik eskaintza honetan.</p>
+					<h:panelGroup rendered="#{empty eskaintzakKontsultatu.iruzkinak}">
+						<p style="margin-top: 10px; color: #555555;">Oraindik ez dago
+							iruzkinik eskaintza honetan.</p>
+					</h:panelGroup>
 
 					<!-- Komentarioak publikatzeko formularioa (soilik logeatuentzako) -->
 					<h:panelGroup rendered="#{loginBean.logeatuta}">
@@ -107,9 +109,10 @@
 						</div>
 					</h:panelGroup>
 
-					<p style="margin-top: 14px; color: #555555;"
-						rendered="#{not loginBean.logeatuta}">Saioa hasi behar duzu
-						iruzkin bat idazteko.</p>
+					<h:panelGroup rendered="#{not loginBean.logeatuta}">
+						<p style="margin-top: 14px; color: #555555;">Saioa hasi behar
+							duzu iruzkin bat idazteko.</p>
+					</h:panelGroup>
 				</div>
 			</h:panelGroup>
 
