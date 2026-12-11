@@ -66,6 +66,8 @@ public interface BLFacade {
 	public Comment addComment(Integer saleNumber, String authorEmail, String text);
 
 	public List<Comment> getCommentsBySale(Integer saleNumber);
+	
+	public List<Sale> getSalesByStatus(int status);
 
 	public boolean deleteComment(Integer commentId, String requesterEmail);
 

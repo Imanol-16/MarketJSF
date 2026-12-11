@@ -10,8 +10,8 @@
 
 			<h:panelGroup rendered="#{loginBean.logeatuta}">
 				<p style="margin-bottom: 18px;">
-					Kaixo, <b>#{loginBean.unekoSaltzailea.name}.</b>
-					 Zer egin nahi duzu gaur?
+					Kaixo, <b>#{loginBean.unekoSaltzailea.name}.</b> Zer egin nahi duzu
+					gaur?
 				</p>
 			</h:panelGroup>
 
@@ -31,6 +31,8 @@
 				<h:commandButton value="Erregistratu" action="erregistratu"
 					rendered="#{not loginBean.logeatuta}"
 					styleClass="btn btn-secondary" />
+				<h:commandButton value="Egoeraren bidez eskaintzak bilatu"
+					action="egoerazBilatu" styleClass="btn" />
 			</div>
 
 			<h:messages styleClass="messages" />

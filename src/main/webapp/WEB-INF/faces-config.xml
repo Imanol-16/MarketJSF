@@ -77,10 +77,42 @@
 	</navigation-rule>
 
 	<navigation-rule>
+		<from-view-id>/Hasiera.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>egoerazBilatu</from-outcome>
+			<to-view-id>/EgoerazBilatu.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<from-view-id>/EgoerazBilatu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ikusi</from-outcome>
+			<to-view-id>/EskaintzaIkusi.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/Hasiera.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
 		<from-view-id>/EskaintzaIkusi.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>atzera</from-outcome>
 			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+		<from-view-id>/EskaintzaIkusi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>eskaintzakKontsultatu</from-outcome>
+			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>egoerazBilatu</from-outcome>
+			<to-view-id>/EgoerazBilatu.xhtml</to-view-id>
 		</navigation-case>
 	</navigation-rule>
 

@@ -69,6 +69,14 @@ public class BLFacadeImplementation implements BLFacade {
 		dbManager.close();
 		return sales;
 	}
+	
+	@Override
+	public List<Sale> getSalesByStatus(int status){
+		dbManager.open();
+		List<Sale> sales = dbManager.getSalesByStatus(status);
+		dbManager.close();
+		return sales;
+	}
 
 	public BufferedImage getFile(String fileName) {
 		return dbManager.getFile(fileName);

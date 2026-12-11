@@ -1,0 +1,58 @@
+<ui:composition template="/WEB-INF/templates/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:ui="jakarta.faces.facelets">
+
+	<ui:define name="title">Merkatua - Egoeraren bidez bilatu</ui:define>
+
+	<ui:define name="content">
+		<h:form>
+			<h3>Egoeraren bidez eskaintzak bilatu</h3>
+
+			<div
+				style="display: flex; gap: 10px; align-items: center; margin-bottom: 18px; flex-wrap: wrap;">
+				<h:selectOneMenu id="egoera" value="#{egoerazBilatu.egoera}">
+					<f:selectItem itemValue="0" itemLabel="Berria" />
+					<f:selectItem itemValue="1" itemLabel="Oso ona" />
+					<f:selectItem itemValue="2" itemLabel="Ona" />
+					<f:selectItem itemValue="3" itemLabel="Nahikoa" />
+					<f:selectItem itemValue="4" itemLabel="Hondatuta" />
+				</h:selectOneMenu>
+				<h:commandButton value="Bilatu" action="#{egoerazBilatu.bilatu}"
+					styleClass="btn" />
+			</div>
+
+			<h:dataTable value="#{egoerazBilatu.eskaintzak}" var="item"
+				styleClass="data-table"
+				rendered="#{not empty egoerazBilatu.eskaintzak}">
+				<h:column>
+					<f:facet name="header">Tituloa</f:facet>
+					<h:commandLink value="#{item.title}"
+						action="#{eskaintzakKontsultatu.ikusiEgoeratik(item)}"
+						style="color: #0284c7; font-weight: 600; text-decoration: none;" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Prezioa</f:facet>
+                    #{item.price} €
+                </h:column>
+				<h:column>
+					<f:facet name="header">Argitarapen eguna</f:facet>
+					<h:outputText value="#{item.publicationDate}">
+						<f:convertDateTime pattern="yyyy/MM/dd" />
+					</h:outputText>
+				</h:column>
+				<h:column>
+					<f:facet name="header">Ekintza</f:facet>
+					<h:commandButton value="Ikusi"
+						action="#{eskaintzakKontsultatu.ikusiEgoeratik(item)}" styleClass="btn" />
+				</h:column>
+			</h:dataTable>
+
+			<div style="margin-top: 20px;">
+				<h:commandButton value="Itxi" action="atzera" immediate="true"
+					styleClass="btn btn-secondary" />
+			</div>
+
+			<h:messages styleClass="messages" />
+		</h:form>
+	</ui:define>
+</ui:composition>

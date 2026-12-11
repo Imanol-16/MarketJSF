@@ -26,6 +26,7 @@ public class EskaintzakKontsultatuBean implements Serializable {
 
 	@Inject
 	private LoginBean loginBean;
+	private String jatorria = "eskaintzakKontsultatu";
 
 	public EskaintzakKontsultatuBean() {
 	}
@@ -90,10 +91,21 @@ public class EskaintzakKontsultatuBean implements Serializable {
 	}
 
 	public String ikusi(Sale eskaintza) {
+		this.jatorria = "eskaintzakKontsultatu";
 		this.aukeratutakoEskaintza = eskaintza;
 		this.iruzkinBerria = "";
 		kargatuIruzkinak();
 		return "ikusi";
+	}
+
+	public String ikusiEgoeratik(Sale eskaintza) {
+		ikusi(eskaintza);
+		this.jatorria = "egoerazBilatu";
+		return "ikusi";
+	}
+
+	public String itxi() {
+		return this.jatorria;
 	}
 
 	private void kargatuIruzkinak() {

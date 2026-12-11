@@ -217,6 +217,23 @@ public class HibernateDataAccess {
 		}
 		return res;
 	}
+	
+	public List<Sale> getSalesByStatus(int status){
+		List<Sale> res = new ArrayList<Sale>();
+		try {
+			TypedQuery<Sale> query = db.createQuery("SELECT s FROM Sale s WHERE s.status = :status", Sale.class);
+			query.setParameter("status", status);
+			res = query.getResultList();
+		} catch (Exception e) {
+			if (db.getTransaction().isActive()) {
+				db.getTransaction().rollback();
+			}
+			e.printStackTrace();
+		}
+		return res;
+	}
+	
+	
 
 	public Comment addComment(Integer saleNumber, String authorEmail, String text) {
 		System.out.println(">> HibernateDataAccess: addComment => sale=" + saleNumber + ", author=" + authorEmail);
